@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0b469b;
+    color: #142742;
+  }
+}
+
+.hero-portal-title {
+  color: #1267e4;
+  -webkit-text-stroke: 6px #ffffff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 5px 10px rgba(4, 24, 68, 0.52));
+}
+
+@media (max-width: 640px) {
+  .hero-portal-title {
+    -webkit-text-stroke: 4px #ffffff;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Đoàn Thanh Niên Xã Tân Uyên",
+  "description": "Cổng thông tin điện tử và dịch vụ số của Đoàn Thanh Niên Cộng sản Hồ Chí Minh Xã Tân Uyên.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
