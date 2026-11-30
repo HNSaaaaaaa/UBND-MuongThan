@@ -33,12 +33,12 @@ export default function App() {
         {/* Hero Title matching exact blue fill, crisp white outline, and drop shadow */}
         <h1 className="hero-portal-title text-center font-extrabold uppercase tracking-[0.01em] leading-[1.08] text-[32px] sm:text-[46px] lg:text-[52px] select-none">
           <span className="block whitespace-nowrap">ĐOÀN THANH NIÊN</span>
-          <span className="block whitespace-nowrap">XÃ TÂN UYÊN</span>
+          <span className="block">XÃ MƯỜNG THAN</span>
         </h1>
 
         {/* Vertical Stack of 8 Portal Action Cards */}
         <nav
-          aria-label="Danh mục dịch vụ Đoàn Thanh Niên Xã Tân Uyên"
+          aria-label="Danh mục dịch vụ Đoàn Thanh Niên Xã Mường Than"
           className="w-full mt-6 sm:mt-7 space-y-2.5 sm:space-y-3"
         >
           {PORTAL_MENU_ITEMS.map((item) => {
