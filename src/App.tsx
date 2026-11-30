@@ -26,19 +26,19 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden flex flex-col items-center">
+    <div className="relative isolate min-h-screen w-full overflow-x-hidden flex flex-col items-center">
       <BackgroundScene />
 
       <main className="relative z-10 w-full max-w-[560px] mx-auto px-4 pt-24 sm:pt-28 lg:pt-[6.8vh] pb-12 flex flex-col items-center">
         {/* Hero Title matching exact blue fill, crisp white outline, and drop shadow */}
         <h1 className="hero-portal-title text-center font-extrabold uppercase tracking-[0.01em] leading-[1.08] text-[32px] sm:text-[46px] lg:text-[52px] select-none">
-          <span className="block whitespace-nowrap">ĐOÀN THANH NIÊN</span>
-          <span className="block">XÃ MƯỜNG THAN</span>
+          <span className="block">ỦY BAN NHÂN DÂN</span>
+          <span className="mt-2.5 block sm:mt-3 lg:mt-4">XÃ MƯỜNG THAN</span>
         </h1>
 
         {/* Vertical Stack of 8 Portal Action Cards */}
         <nav
-          aria-label="Danh mục dịch vụ Đoàn Thanh Niên Xã Mường Than"
+          aria-label="Danh mục dịch vụ Ủy ban nhân dân xã Mường Than"
           className="w-full mt-6 sm:mt-7 space-y-2.5 sm:space-y-3"
         >
           {PORTAL_MENU_ITEMS.map((item) => {
