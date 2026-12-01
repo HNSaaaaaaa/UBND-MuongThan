@@ -207,8 +207,8 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
 
           <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <p className="text-xs font-semibold text-slate-500">Văn phòng Đoàn Xã Tân Uyên</p>
-              <p className="text-sm font-bold text-slate-900">Trụ sở UBND Xã Tân Uyên</p>
+              <p className="text-xs font-semibold text-slate-500">Văn phòng Đoàn Xã Mường Than</p>
+              <p className="text-sm font-bold text-slate-900">Trụ sở UBND Xã Mường Than</p>
               <p className="text-xs text-slate-600 flex items-center gap-1.5 pt-1">
                 <Clock className="w-3.5 h-3.5 text-[#0D4FA8]" />
                 <span className="tabular-nums">Thứ 2 – Thứ 6: 07:30 – 11:30 · 13:30 – 17:00</span>
@@ -696,7 +696,7 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
           'Đăng nhập bằng số định danh cá nhân / số điện thoại đã đăng ký với Chi bộ.',
           'Theo dõi lịch sinh hoạt chi bộ định kỳ, tài liệu học tập và góp ý văn kiện trực tuyến.',
         ],
-        note: 'Liên hệ Văn phòng Đảng ủy Xã Tân Uyên để được cấp hoặc khôi phục tài khoản.',
+        note: 'Liên hệ Văn phòng Đảng ủy Xã Mường Than để được cấp hoặc khôi phục tài khoản.',
       },
       'hoc-tap-bac': {
         steps: [
@@ -708,7 +708,7 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
       },
       'tuyen-giao-co-so': {
         steps: [
-          'Tổng hợp thông tin thời sự nổi bật trong tỉnh và tại Xã Tân Uyên.',
+          'Tổng hợp thông tin thời sự nổi bật trong tỉnh và tại Xã Mường Than.',
           'Phổ biến kịp thời các chủ trương, chính sách mới về chuyển đổi số và cải cách hành chính.',
           'Cung cấp bộ infographic tuyên truyền trực quan cho các Chi đoàn trực thuộc.',
         ],
@@ -729,7 +729,7 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
           'Khi chuyển công tác, học tập hoặc nơi cư trú: gửi yêu cầu chuyển sinh hoạt Đoàn trực tuyến trên phần mềm QLĐV.',
           'Ban Chấp hành Đoàn xã xác nhận chuyển đi/chuyển đến trong vòng 3 ngày làm việc.',
         ],
-        note: 'Đảm bảo 100% đoàn viên Xã Tân Uyên được số hóa dữ liệu trên hệ thống.',
+        note: 'Đảm bảo 100% đoàn viên Xã Mường Than được số hóa dữ liệu trên hệ thống.',
       },
       'app-thanh-nien': {
         steps: [
@@ -751,7 +751,7 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
         steps: [
           'Khám chữa bệnh BHYT ban đầu: Thứ 2 – Thứ 6 (Sáng 07:30 – 11:30 · Chiều 13:30 – 17:00).',
           'Tiêm chủng mở rộng cho trẻ em: Ngày 05 và ngày 15 hàng tháng (buổi sáng).',
-          'Trực cấp cứu & sơ cứu ban đầu: Phục vụ liên tục 24/7 tại Trạm Y tế Xã Tân Uyên.',
+          'Trực cấp cứu & sơ cứu ban đầu: Phục vụ liên tục 24/7 tại Trạm Y tế Xã Mường Than.',
         ],
         note: 'Mang theo CCCD gắn chip hoặc ứng dụng VNeID/VssID khi đến khám.',
       },
@@ -761,7 +761,7 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
           'Hướng dẫn vệ sinh an toàn thực phẩm và phòng chống sốt xuất huyết theo mùa.',
           'Khuyến khích đoàn viên rèn luyện thể dục thể thao, hiến máu nhân đạo định kỳ.',
         ],
-        note: 'Phối hợp giữa Đoàn Thanh niên và Trạm Y tế Xã Tân Uyên.',
+        note: 'Phối hợp giữa Đoàn Thanh niên và Trạm Y tế Xã Mường Than.',
       },
     };
 
@@ -800,22 +800,22 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
         className="w-full max-w-2xl max-h-[88vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F7FAFF]">
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#e9ad4d] bg-[#860e1b]">
           <div className="space-y-1 min-w-0">
-            <p className="text-xs font-semibold text-[#0D4FA8]">{item.label}</p>
+            <p className="text-xs font-semibold text-[#ffe18a]">{item.label}</p>
             <h3
               id="portal-modal-title"
-              className="text-base sm:text-lg font-bold text-slate-900 leading-snug"
+              className="text-base sm:text-lg font-bold text-[#ffe18a] leading-snug"
             >
               {headerTitle}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600">{headerSubtitle}</p>
+            <p className="text-xs sm:text-sm text-[#fff0bd]">{headerSubtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors shrink-0 cursor-pointer"
+            className="p-2 rounded-lg text-[#ffe18a] hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

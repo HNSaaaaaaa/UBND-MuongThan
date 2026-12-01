@@ -5,7 +5,15 @@ export interface SubMenuItem {
   badge?: string;
 }
 
+interface ServiceLink {
+  title: string;
+  href?: string;
+  description?: string;
+}
+
 export interface PortalMenuItem {
+  links?: ServiceLink[];
+  linkGroup?: { title: string; links: ServiceLink[] };
   id: string;
   label: string;
   kind: 'dropdown' | 'modal' | 'gallery' | 'link';
@@ -19,53 +27,44 @@ export const PORTAL_MENU_ITEMS: PortalMenuItem[] = [
     id: 'cong-thong-tin',
     label: 'CỔNG THÔNG TIN ĐIỆN TỬ',
     kind: 'link',
-    href: 'https://xatanuyen.laichau.gov.vn/',
-    subtitle: 'Tin tức hoạt động Đoàn, thông báo chỉ đạo và tra cứu đầu mối liên hệ Xã Tân Uyên.',
+    href: 'https://muongthan.laichau.gov.vn/',
+    subtitle: 'Tin tức hoạt động Đoàn, thông báo chỉ đạo và tra cứu đầu mối liên hệ Xã Mường Than.',
   },
   {
     id: 'ung-dung-dang',
     label: 'ỨNG DỤNG SỐ CỦA ĐẢNG',
     kind: 'dropdown',
-    subtitle: 'Nền tảng học tập nghị quyết, sổ tay đảng viên điện tử và tài liệu tuyên giáo cơ sở.',
-    subItems: [
-      {
-        id: 'so-tay-dang-vien',
-        title: 'Sổ tay Đảng viên điện tử',
-        description: 'Tra cứu văn kiện, lịch sinh hoạt chi bộ và tài liệu học tập trực tuyến.',
-      },
-      {
-        id: 'hoc-tap-bac',
-        title: 'Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh',
-        description: 'Chuyên đề sinh hoạt chính trị dành cho đoàn viên ưu tú và đảng viên trẻ.',
-      },
-      {
-        id: 'tuyen-giao-co-so',
-        title: 'Bản tin Tuyên giáo & Nghị quyết mới',
-        description: 'Cập nhật nhanh các chỉ thị, nghị quyết của Đảng ủy Xã Tân Uyên.',
-      },
+    subtitle: 'Các ứng dụng và dịch vụ công của Đảng.',
+    links: [
+      { title: 'Sổ tay Đảng viên điện tử', href: 'https://sotaydangvien.dcs.vn/auth/login' },
+      { title: 'Hệ điều hành tác nghiệp', href: 'https://xacthuctaptrung.dcs.vn/sso/login?appCode=dhtn&service=https://dhtn.dcs.vn/auth/sso/callback' },
+      { title: 'Theo dõi, giám sát tiến độ thực hiện nhiệm vụ', href: 'https://laichau.dcs.vn/cong-tac-kiem-tra-giam-sat/' },
     ],
+    linkGroup: {
+      title: 'Dịch vụ công của Đảng',
+      links: [
+        {
+          title: 'Cổng dịch vụ công của Đảng',
+          description: 'Dành cho đảng viên nộp hồ sơ',
+          href: 'https://dichvucong.dcs.vn/web/home',
+        },
+        {
+          title: 'Tiếp nhận và giải quyết thủ tục hành chính',
+          description: 'Dành cho cán bộ, đảng viên được phân công xử lý hồ sơ',
+          href: 'https://gqtthc.dcs.vn/login',
+        },
+      ],
+    },
   },
   {
     id: 'thu-tuc-hanh-chinh',
     label: 'NỘP HỒ SƠ THỦ TỤC HÀNH CHÍNH',
     kind: 'dropdown',
     subtitle: 'Hướng dẫn nộp hồ sơ trực tuyến, chuẩn bị giấy tờ và đặt lịch hẹn Bộ phận Một cửa.',
-    subItems: [
-      {
-        id: 'dich-vu-cong',
-        title: 'Hướng dẫn nộp hồ sơ Dịch vụ công trực tuyến',
-        description: 'Quy trình thực hiện thủ tục mức độ 3, 4 qua tài khoản VNeID.',
-      },
-      {
-        id: 'tra-cuu-ho-so',
-        title: 'Danh mục thành phần hồ sơ cấp xã',
-        description: 'Kiểm tra nhanh giấy tờ cần chuẩn bị: Hộ tịch, Chứng thực, Cư trú.',
-      },
-      {
-        id: 'dat-lich-hen',
-        title: 'Đặt lịch hẹn Bộ phận Một cửa Xã Tân Uyên',
-        description: 'Đăng ký khung giờ tiếp nhận hồ sơ để tiết kiệm thời gian chờ đợi.',
-      },
+    links: [
+      { title: 'NỘP HỒ SƠ CHỨNG THỰC', href: 'https://vpcp.dichvucong.gov.vn/p/home/dvc-trang-chu.html' },
+      { title: 'NỘP HỒ SƠ KHAI SINH', href: 'https://vpcp.dichvucong.gov.vn/p/home/dvc-trang-chu.html' },
+      { title: 'NỘP HỒ SƠ TTHC KHÁC', href: 'https://vpcp.dichvucong.gov.vn/p/home/dvc-trang-chu.html' },
     ],
   },
   {
@@ -79,57 +78,32 @@ export const PORTAL_MENU_ITEMS: PortalMenuItem[] = [
     label: 'QUẢN LÝ ĐOÀN VIÊN',
     kind: 'dropdown',
     subtitle: 'Nghiệp vụ quản lý đoàn viên, chuyển sinh hoạt Đoàn và đăng ký đội hình tình nguyện số.',
-    subItems: [
-      {
-        id: 'nghiep-vu-qldv',
-        title: 'Hệ thống Quản lý Nghiệp vụ Đoàn viên (QLĐV)',
-        description: 'Thủ tục chuyển sinh hoạt Đoàn, đánh giá xếp loại đoàn viên hàng năm.',
-      },
-      {
-        id: 'app-thanh-nien',
-        title: 'Ứng dụng Thanh niên Việt Nam',
-        description: 'Tích hợp thẻ đoàn viên điện tử, tin tức và điểm rèn luyện trực tuyến.',
-      },
-      {
-        id: 'dang-ky-doan-vien',
-        title: 'Đăng ký tham gia Chi đoàn & Tình nguyện số',
-        description: 'Tiếp nhận đăng ký gia nhập tổ chức Đoàn và đội hình hỗ trợ chuyển đổi số.',
-      },
+    links: [
+      { title: 'QUẢN LÝ ĐOÀN VIÊN, ĐOÀN THANH NIÊN', href: 'https://quanlydoanvien.doanthanhnien.vn/login' },
+      { title: 'TẢI APP TRÊN ANDROID (GOOGLE PLAY)', href: 'https://play.google.com/store/apps/details?id=com.vnpt.tnvn&hl=vi' },
+      { title: 'TẢI APP TRÊN IOS (APP STORE)', href: 'https://apps.apple.com/us/app/thanh-ni%C3%AAn-vi%E1%BB%87t-nam/id1535733802' },
     ],
   },
   {
     id: 'y-te-suc-khoe',
     label: 'Y TẾ - CHĂM SÓC SỨC KHOẺ',
     kind: 'dropdown',
-    subtitle: 'Thông tin Trạm Y tế Xã Tân Uyên, Sổ sức khỏe điện tử VNeID và lịch tiêm chủng.',
-    subItems: [
-      {
-        id: 'so-suc-khoe-vneid',
-        title: 'Tích hợp Sổ sức khỏe điện tử & BHYT',
-        description: 'Hướng dẫn sử dụng CCCD gắn chip và VssID khi đi khám chữa bệnh.',
-      },
-      {
-        id: 'lich-kham-tram-y-te',
-        title: 'Lịch khám & Tiêm chủng Trạm Y tế Xã Tân Uyên',
-        description: 'Thời gian làm việc, lịch tiêm chủng mở rộng và đường dây nóng y tế.',
-      },
-      {
-        id: 'tu-van-thanh-nien',
-        title: 'Cẩm nang Sức khỏe Thanh niên & Phòng chống dịch',
-        description: 'Khuyến cáo phòng bệnh theo mùa và chăm sóc sức khỏe sinh sản vị thành niên.',
-      },
+    subtitle: 'Thông tin liên hệ y tế.',
+    links: [
+      { title: 'TRẠM Y TẾ XÃ MƯỜNG THAN' },
     ],
   },
   {
     id: 'du-lich-so',
     label: 'DU LỊCH SỐ',
     kind: 'gallery',
-    subtitle: 'Khám phá di tích lịch sử, không gian văn hóa và điểm đến đặc trưng tại Tân Uyên.',
+    subtitle: 'Khám phá di tích lịch sử, không gian văn hóa và điểm đến đặc trưng tại Mường Than.',
   },
   {
     id: 'binh-dan-hoc-vu',
     label: 'BÌNH DÂN HỌC VỤ',
-    kind: 'modal',
+    kind: 'link',
+    href: 'https://www.binhdanhocvuso.gov.vn/',
     subtitle: 'Phong trào "Bình dân học vụ số" — phổ cập kỹ năng số, VNeID và an toàn mạng cho cộng đồng.',
   },
 ];
@@ -147,7 +121,7 @@ export const PORTAL_NEWS: NewsItem[] = [
     id: 'n1',
     date: '28/11/2026',
     category: 'Chuyển đổi số',
-    title: 'Đoàn Xã Tân Uyên ra quân Tổ Công nghệ số cộng đồng hỗ trợ cài đặt VNeID mức 2',
+    title: 'Đoàn Xã Mường Than ra quân Tổ Công nghệ số cộng đồng hỗ trợ cài đặt VNeID mức 2',
     summary:
       'Đội hình thanh niên tình nguyện trực tiếp hướng dẫn người dân kích hoạt định danh điện tử, thanh toán không dùng tiền mặt và nộp hồ sơ dịch vụ công tại ấp.',
   },
@@ -182,7 +156,7 @@ export const TOURISM_SPOTS: TourismSpot[] = [
   {
     id: 'spot-1',
     name: 'Di tích Lịch sử Chiến khu & Nhà truyền thống',
-    location: 'Trung tâm Xã Tân Uyên',
+    location: 'Trung tâm Xã Mường Than',
     tag: 'Di tích lịch sử',
     description:
       'Không gian lưu giữ hiện vật, tư liệu về truyền thống cách mạng kiên cường của quân và dân địa phương qua các thời kỳ kháng chiến.',
@@ -195,7 +169,7 @@ export const TOURISM_SPOTS: TourismSpot[] = [
     tag: 'Sinh thái & Trải nghiệm',
     description:
       'Trải nghiệm không gian xanh mát với các vườn bưởi, sầu riêng đặc sản kết hợp tham quan mô hình nông nghiệp ứng dụng công nghệ cao.',
-    highlights: ['Check-in bản đồ du lịch xanh Tân Uyên', 'Kết nối sản phẩm OCOP địa phương', 'Phù hợp tham quan cuối tuần'],
+    highlights: ['Check-in bản đồ du lịch xanh Mường Than', 'Kết nối sản phẩm OCOP địa phương', 'Phù hợp tham quan cuối tuần'],
   },
   {
     id: 'spot-3',
@@ -203,7 +177,7 @@ export const TOURISM_SPOTS: TourismSpot[] = [
     location: 'Khu trung tâm hành chính xã',
     tag: 'Sinh hoạt cộng đồng',
     description:
-      'Điểm hẹn sinh hoạt văn nghệ, thể dục thể thao, hội trại truyền thống và các ngày hội chuyển đổi số của tuổi trẻ Xã Tân Uyên.',
+      'Điểm hẹn sinh hoạt văn nghệ, thể dục thể thao, hội trại truyền thống và các ngày hội chuyển đổi số của tuổi trẻ Xã Mường Than.',
     highlights: ['Phủ sóng Wi-Fi cộng đồng miễn phí', 'Tổ chức giải thể thao thanh niên định kỳ', 'Khu vực đọc sách & không gian sáng tạo'],
   },
 ];

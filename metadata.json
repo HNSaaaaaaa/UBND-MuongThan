@@ -1,6 +1,6 @@
 {
-  "name": "Ủy ban nhân dân xã Mường Than",
-  "description": "Cổng thông tin điện tử và dịch vụ số của Ủy ban nhân dân xã Mường Than.",
+  "name": "Xã Mường Than",
+  "description": "Cổng thông tin điện tử và dịch vụ số của xã Mường Than.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
