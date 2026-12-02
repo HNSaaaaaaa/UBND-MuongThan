@@ -76,13 +76,9 @@ export const PORTAL_MENU_ITEMS: PortalMenuItem[] = [
   {
     id: 'quan-ly-doan-vien',
     label: 'QUẢN LÝ ĐOÀN VIÊN',
-    kind: 'dropdown',
+    kind: 'link',
+    href: 'https://www.facebook.com/share/1ADmmeAY7E/?mibextid=wwXIfr',
     subtitle: 'Nghiệp vụ quản lý đoàn viên, chuyển sinh hoạt Đoàn và đăng ký đội hình tình nguyện số.',
-    links: [
-      { title: 'QUẢN LÝ ĐOÀN VIÊN, ĐOÀN THANH NIÊN', href: 'https://quanlydoanvien.doanthanhnien.vn/login' },
-      { title: 'TẢI APP TRÊN ANDROID (GOOGLE PLAY)', href: 'https://play.google.com/store/apps/details?id=com.vnpt.tnvn&hl=vi' },
-      { title: 'TẢI APP TRÊN IOS (APP STORE)', href: 'https://apps.apple.com/us/app/thanh-ni%C3%AAn-vi%E1%BB%87t-nam/id1535733802' },
-    ],
   },
   {
     id: 'y-te-suc-khoe',

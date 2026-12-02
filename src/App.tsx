@@ -30,13 +30,13 @@ export default function App() {
       <BackgroundScene />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:px-8 sm:pt-16">
-        <header className="mx-auto flex w-fit max-w-full items-center justify-center gap-3 sm:gap-6">
+        <header className="@container mx-auto flex w-full items-center justify-center gap-2 sm:gap-6">
           <img
             src="/assets/muong-than-logo.png"
             alt="Biểu trưng xã Mường Than"
-            className="size-[84px] shrink-0 rounded-full object-cover ring-2 ring-[#f5c65f] sm:size-[144px]"
+            className="size-[min(19cqw,216px)] shrink-0 rounded-full object-cover ring-2 ring-[#f5c65f]"
           />
-          <h1 className="hero-portal-title text-center text-[clamp(1.25rem,7vw,5.75rem)] leading-none font-extrabold tracking-tight">
+          <h1 className="hero-portal-title text-center text-[min(8.6cqw,8.625rem)] leading-none font-extrabold tracking-tight whitespace-nowrap">
             XÃ MƯỜNG THAN
           </h1>
         </header>
