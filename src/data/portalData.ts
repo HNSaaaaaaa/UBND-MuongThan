@@ -96,7 +96,8 @@ export const PORTAL_MENU_ITEMS: PortalMenuItem[] = [
   {
     id: 'du-lich-so',
     label: 'DU LỊCH SỐ',
-    kind: 'gallery',
+    kind: 'link',
+    href: 'https://dulich.laichau.gov.vn/',
     subtitle: 'Khám phá di tích lịch sử, không gian văn hóa và điểm đến đặc trưng tại Mường Than.',
   },
   {
