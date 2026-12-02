@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --color-portal-red: #d20a19;
+  --color-portal-red-dark: #ba0817;
+  --color-portal-yellow: #fff238;
+}
+
 @layer base {
   html,
   body {
@@ -11,9 +17,15 @@
   }
 }
 
+.portal-logo {
+  box-shadow: 0 0 0 2px var(--color-portal-yellow), 0 0 0 4px #351017, 0 5px 14px rgb(0 0 0 / 60%);
+}
+
 .hero-portal-title {
-  color: #ffdf7d;
-  text-shadow: 0 3px 14px #36050d;
+  color: var(--color-portal-yellow);
+  -webkit-text-stroke: 0.065em #351017;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 10px rgb(0 0 0 / 65%);
 }
 
 .party-services {
@@ -21,14 +33,14 @@
   gap: 0.5rem;
   margin: 0.5rem 0 0 0.35rem;
   padding-left: clamp(0.35rem, 1vw, 0.9rem);
-  border-left: 2px solid #e9ad4d;
+  border-left: 2px solid var(--color-portal-yellow);
 }
 
 .party-services a, .party-services summary {
   padding: 0.8rem clamp(0.5rem, 1.2vw, 1rem);
   border-radius: 0.6rem;
-  background: #fff1cd;
-  color: #68101b;
+  background: #fff2ad;
+  color: #780016;
   font-size: clamp(1.125rem, 1.95vw, 1.425rem);
   overflow-wrap: anywhere;
   font-weight: 700;
@@ -37,12 +49,12 @@
 }
 
 .party-services summary {
-  background: #860e1b;
-  color: #ffe18a;
+  background: var(--color-portal-red);
+  color: var(--color-portal-yellow);
 }
 
 .party-services a[href]:hover, .party-services a[href]:focus-visible {
-  background: #ffe29a;
+  background: var(--color-portal-yellow);
 }
 
 .party-services small {

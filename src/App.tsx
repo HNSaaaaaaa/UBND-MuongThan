@@ -34,7 +34,7 @@ export default function App() {
           <img
             src="/assets/muong-than-logo.png"
             alt="Biểu trưng xã Mường Than"
-            className="size-[min(19cqw,216px)] shrink-0 rounded-full object-cover ring-2 ring-[#f5c65f]"
+            className="portal-logo size-[min(19cqw,216px)] shrink-0 rounded-full object-cover"
           />
           <h1 className="hero-portal-title text-center text-[min(8.6cqw,8.625rem)] leading-none font-extrabold tracking-tight whitespace-nowrap">
             XÃ MƯỜNG THAN
@@ -48,7 +48,7 @@ export default function App() {
           {[0, 1].map((column) => (
             <div key={column} className="grid min-w-0 gap-2.5 sm:gap-5">
               {PORTAL_MENU_ITEMS.filter((_, index) => index % 2 === column).map((item) => {
-                const cardClassName = 'flex min-h-20 w-full items-center justify-between gap-2 rounded-xl border border-[#e9ad4d]/70 bg-[#860e1b]/95 px-3 py-3 text-left text-[#ffe18a] shadow-lg transition-colors hover:bg-[#a41925] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffe18a] sm:min-h-24 sm:px-6';
+                const cardClassName = 'flex min-h-20 w-full items-center justify-between gap-2 rounded-xl border border-portal-yellow bg-portal-red px-3 py-3 text-left text-portal-yellow shadow-lg transition-colors hover:bg-portal-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portal-yellow sm:min-h-24 sm:px-6';
                 const labelClassName = 'min-w-0 wrap-anywhere text-lg font-bold leading-snug sm:text-2xl';
 
                 if (item.href) {
@@ -112,16 +112,16 @@ export default function App() {
                       </div>
                     )}
                     {isExpanded && item.subItems && (
-                      <div className="mt-1.5 rounded-[10px] bg-[#650811] shadow-lg border border-[#e9ad4d]/60 divide-y divide-[#e9ad4d]/25 overflow-hidden">
+                      <div className="mt-1.5 rounded-[10px] bg-portal-red-dark shadow-lg border border-portal-yellow/75 divide-y divide-portal-yellow/30 overflow-hidden">
                         {item.subItems.map((subItem) => (
                           <button
                             key={subItem.id}
                             type="button"
                             onClick={() => handleSubItemClick(item, subItem)}
-                            className="w-full px-2.5 py-3 text-left hover:bg-[#a41925] sm:px-5 transition-colors flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:bg-[#a41925]"
+                            className="w-full px-2.5 py-3 text-left hover:bg-portal-red sm:px-5 transition-colors flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:bg-portal-red"
                           >
                             <div className="min-w-0">
-                              <p className="text-lg sm:text-[1.3125rem] font-bold text-[#ffe18a] leading-snug">
+                              <p className="text-lg sm:text-[1.3125rem] font-bold text-portal-yellow leading-snug">
                                 {subItem.title}
                               </p>
                               <p className="text-lg text-[#f9dca3] mt-0.5 line-clamp-1">
@@ -129,7 +129,7 @@ export default function App() {
                               </p>
                             </div>
                             <ChevronRight
-                              className="w-4 h-4 text-[#ffe18a] shrink-0"
+                              className="w-4 h-4 text-portal-yellow shrink-0"
                               aria-hidden="true"
                             />
                           </button>
