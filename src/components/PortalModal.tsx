@@ -790,17 +790,17 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-xs sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="portal-modal-title"
     >
       <div
-        className="w-full max-w-2xl max-h-[88vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="w-full max-w-2xl max-h-[calc(100dvh-1.25rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden sm:max-h-[88dvh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#e9ad4d] bg-[#860e1b]">
+        <div className="flex items-start justify-between gap-2 px-3 py-3 border-b border-[#e9ad4d] bg-[#860e1b] sm:gap-4 sm:px-6 sm:py-4">
           <div className="space-y-1 min-w-0">
             <p className="text-xs font-semibold text-[#ffe18a]">{item.label}</p>
             <h3
@@ -815,13 +815,13 @@ export const PortalModal: React.FC<PortalModalProps> = ({ selection, onClose }) 
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="p-2 rounded-lg text-[#ffe18a] hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
+            className="grid size-11 place-items-center rounded-lg text-[#ffe18a] hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 overflow-y-auto">{renderContent()}</div>
+        <div className="p-3 sm:p-6 overflow-y-auto">{renderContent()}</div>
       </div>
     </div>
   );

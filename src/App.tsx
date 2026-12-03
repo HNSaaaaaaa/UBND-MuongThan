@@ -29,27 +29,27 @@ export default function App() {
     <div className="relative isolate min-h-screen w-full overflow-x-hidden flex flex-col items-center">
       <BackgroundScene />
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:px-8 sm:pt-16">
-        <header className="@container mx-auto flex w-full items-center justify-center gap-2 sm:gap-6">
+      <main className="relative z-10 mx-auto w-full max-w-6xl px-3 pt-6 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
+        <header className="@container mx-auto flex w-full items-center justify-center gap-[clamp(0.5rem,2vw,1.5rem)]">
           <img
             src="/assets/muong-than-logo.png"
             alt="Biểu trưng xã Mường Than"
-            className="portal-logo size-[min(19cqw,216px)] shrink-0 rounded-full object-cover"
+            className="portal-logo size-[min(18cqw,13.5rem)] shrink-0 rounded-full object-cover sm:size-[min(19cqw,13.5rem)]"
           />
-          <h1 className="hero-portal-title text-center text-[min(8.6cqw,8.625rem)] leading-none font-extrabold tracking-tight whitespace-nowrap">
+          <h1 className="hero-portal-title min-w-0 text-center text-[min(8.4cqw,8.625rem)] leading-tight font-extrabold tracking-tight sm:text-[min(8.6cqw,8.625rem)] sm:leading-none">
             XÃ MƯỜNG THAN
           </h1>
         </header>
 
         <nav
           aria-label="Danh mục dịch vụ xã Mường Than"
-          className="mt-8 grid w-full grid-cols-2 items-start gap-2.5 sm:mt-12 sm:gap-5"
+          className="mt-5 grid w-full grid-cols-2 items-start gap-2 sm:mt-12 sm:gap-5"
         >
           {[0, 1].map((column) => (
-            <div key={column} className="grid min-w-0 gap-2.5 sm:gap-5">
+            <div key={column} className="grid min-w-0 gap-2 sm:gap-5">
               {PORTAL_MENU_ITEMS.filter((_, index) => index % 2 === column).map((item) => {
-                const cardClassName = 'flex min-h-20 w-full items-center justify-between gap-2 rounded-xl border border-portal-yellow bg-portal-red px-3 py-3 text-left text-portal-yellow shadow-lg transition-colors hover:bg-portal-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portal-yellow sm:min-h-24 sm:px-6';
-                const labelClassName = 'min-w-0 wrap-anywhere text-lg font-bold leading-snug sm:text-2xl';
+                const cardClassName = 'flex min-h-20 w-full items-center justify-between gap-1.5 rounded-xl border border-portal-yellow bg-portal-red px-2.5 py-2.5 text-left text-portal-yellow shadow-lg transition-colors hover:bg-portal-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portal-yellow sm:min-h-24 sm:gap-2 sm:px-6 sm:py-3';
+                const labelClassName = 'min-w-0 wrap-anywhere text-[clamp(0.875rem,3.6vw,1.125rem)] font-bold leading-snug sm:text-2xl';
 
                 if (item.href) {
                   return (
@@ -76,7 +76,7 @@ export default function App() {
 
                       {isDropdown && (
                         <ChevronDown
-                          className={`w-[18px] h-[18px] stroke-[2.2] shrink-0 transition-transform duration-200 ${
+                          className={`size-4 stroke-[2.2] shrink-0 transition-transform duration-200 sm:size-[18px] ${
                             isExpanded ? 'rotate-180' : ''
                           }`}
                           aria-hidden="true"
@@ -85,7 +85,7 @@ export default function App() {
 
                       {item.kind === 'gallery' && (
                         <ImageIcon
-                          className="w-[17px] h-[17px] stroke-[2] shrink-0"
+                          className="size-4 stroke-2 shrink-0 sm:size-[17px]"
                           aria-hidden="true"
                         />
                       )}
@@ -121,10 +121,10 @@ export default function App() {
                             className="w-full px-2.5 py-3 text-left hover:bg-portal-red sm:px-5 transition-colors flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:bg-portal-red"
                           >
                             <div className="min-w-0">
-                              <p className="text-lg sm:text-[1.3125rem] font-bold text-portal-yellow leading-snug">
+                              <p className="text-sm sm:text-[1.3125rem] font-bold text-portal-yellow leading-snug">
                                 {subItem.title}
                               </p>
-                              <p className="text-lg text-[#f9dca3] mt-0.5 line-clamp-1">
+                              <p className="text-sm sm:text-lg text-[#f9dca3] mt-0.5 line-clamp-1">
                                 {subItem.description}
                               </p>
                             </div>

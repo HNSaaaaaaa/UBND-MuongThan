@@ -18,14 +18,12 @@
 }
 
 .portal-logo {
-  box-shadow: 0 0 0 2px var(--color-portal-yellow), 0 0 0 4px #351017, 0 5px 14px rgb(0 0 0 / 60%);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
 }
 
 .hero-portal-title {
   color: var(--color-portal-yellow);
-  -webkit-text-stroke: 0.065em #351017;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 10px rgb(0 0 0 / 65%);
+  text-shadow: 0 3px 12px rgb(0 0 0 / 35%);
 }
 
 .party-services {
@@ -65,3 +63,18 @@
 }
 
 .party-services a:not([href]) { cursor: default; }
+
+@media (width < 40rem) {
+  .party-services {
+    gap: 0.375rem;
+    margin-left: 0.125rem;
+    padding-left: 0.375rem;
+  }
+
+  .party-services a, .party-services summary {
+    min-height: 2.75rem;
+    padding: 0.625rem 0.5rem;
+    font-size: clamp(0.875rem, 3.2vw, 1rem);
+    line-height: 1.35;
+  }
+}
